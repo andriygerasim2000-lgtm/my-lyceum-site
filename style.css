@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Nunito:wght@400;600;800&display=swap');
+
+/* Базові налаштування (Темна тема) */
+body {
+    font-family: 'Nunito', sans-serif;
+    background: radial-gradient(circle at top right, #1e293b, #0f172a);
+    color: #f8fafc;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* АНІМОВАНИЙ БАННЕР */
+header {
+    height: 350px;
+    background: linear-gradient(-45deg, #004a99, #1e3a8a, #facc15, #eab308);
+    background-size: 400% 400%;
+    animation: gradientShift 10s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 0 0 40px 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    margin: 0 0 10px 0;
+}
+
+/* МЕНЮ (Glassmorphism) */
+nav {
+    margin: -30px auto 40px;
+    width: fit-content;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 15px 40px;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    gap: 30px;
+    position: relative;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: #facc15;
+}
+
+/* КАРТКИ КОНТЕНТУ (Білі із заокругленням) */
+.container {
+    max-width: 1100px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+}
+
+.glass-card {
+    background: #ffffff;
+    color: #1e293b;
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* СІТКА АДМІНІСТРАЦІЇ (about.html) */
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.admin-card {
+    background: #f8fafc;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s;
+    border: 1px solid #e2e8f0;
+}
+
+.admin-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.admin-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+/* Контейнер для таблиць (біла підкладка) */
+.white-section {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); /* Тінь для ефекту об'єму */
+}
+
+.table-title {
+    color: #0f172a;
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+}
+
+/* ОСНОВНА ТАБЛИЦЯ — СТРИМАНО ТА ОХАЙНО */
+.main-table {
+    width: 100%;
+    border-collapse: collapse; /* Важливо: прибирає подвійні рамки */
+    background-color: white;
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.main-table th {
+    background-color: #1e3a8a; /* Темно-синій заголовок */
+    color: #ffffff;
+    padding: 12px;
+    border: 1px solid #cbd5e1; /* Чітка світло-сіра рамка */
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.main-table td {
+    padding: 12px;
+    border: 1px solid #cbd5e1; /* Чіткі межі кожної клітинки */
+    text-align: center;
+}
+
+/* Виділяємо номер уроку */
+.main-table td:first-child {
+    background-color: #f1f5f9;
+    font-weight: bold;
+    width: 50px;
+}
+
+/* Кожен другий рядок трохи сіріший для зручності */
+.main-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* Ефект при наведенні мишкою */
+.main-table tbody tr:hover {
+    background-color: #e2e8f0;
+}
+
+}
+
+.pill-table td:first-child { border-radius: 12px 0 0 12px; text-align: left; padding-left: 25px; }
+.pill-table td:last-child { border-radius: 0 12px 12px 0; }
+
+.pill-table tr:hover td { background: #ffffff; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); transform: scale(1.01); }
+
+/* КОНТАКТИ (contacts.html) */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    border-radius: 20px;
+    border: none;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input, .contact-form textarea {
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-family: 'Nunito', sans-serif;
+}
+
+.contact-form button {
+    background: #0f172a;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover { background: #1e3a8a; }
+
+footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+	
+}
